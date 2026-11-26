@@ -1,6 +1,7 @@
 import { FlickeringGrid } from '@/components/ui/flickering-grid'
 
 export default function layout() {
+    
     return (
         <div className='h-svh w-svw relative'>
             <div className='absolute h-svh w-svw'>

@@ -166,22 +166,19 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
   expires: 'expires'
 };
 
-exports.Prisma.MemberScalarFieldEnum = {
-  id: 'id',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  permissons: 'permissons',
-  serverId: 'serverId',
-  userId: 'userId'
-};
-
-exports.Prisma.ServerScalarFieldEnum = {
+exports.Prisma.WorkspaceScalarFieldEnum = {
   id: 'id',
   name: 'name',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  ipAddress: 'ipAddress',
-  createdById: 'createdById'
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MembershipScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  workspaceId: 'workspaceId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.SshKeyScalarFieldEnum = {
@@ -192,7 +189,8 @@ exports.Prisma.SshKeyScalarFieldEnum = {
   publicKey: 'publicKey',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  createdById: 'createdById'
+  createdById: 'createdById',
+  workspaceId: 'workspaceId'
 };
 
 exports.Prisma.SortOrder = {
@@ -217,8 +215,8 @@ exports.Prisma.ModelName = {
   Session: 'Session',
   User: 'User',
   VerificationToken: 'VerificationToken',
-  Member: 'Member',
-  Server: 'Server',
+  Workspace: 'Workspace',
+  Membership: 'Membership',
   SshKey: 'SshKey'
 };
 
