@@ -26,12 +26,12 @@ model Account {
     type                     String
     provider                 String
     providerAccountId        String
-    refresh_token            String? 
-    access_token             String? 
+    refresh_token            String?
+    access_token             String?
     expires_at               Int?
     token_type               String?
     scope                    String?
-    id_token                 String? 
+    id_token                 String?
     session_state            String?
     user                     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
     refresh_token_expires_in Int?
@@ -56,6 +56,8 @@ model User {
     accounts      Account[]
     sessions      Session[]
     posts         Post[]
+    servers       Server[]
+    sshKeys       SshKey[]
 }
 
 model VerificationToken {
@@ -64,4 +66,42 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+
+model Server {
+    id        Int      @id @default(autoincrement())
+    name      String
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    ipAddress String
+    username  String @default("root")
+    port      Int    @default(22)
+
+    createdBy   User     @relation(fields: [createdById], references: [id])
+    createdById String
+    sshKeys     SshKey[]
+
+    @@index([name])
+}
+
+model SshKey {
+    id          Int     @id @default(autoincrement())
+    name        String
+    description String?
+
+    privateKey String
+    publicKey  String
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    createdBy   User    @relation(fields: [createdById], references: [id])
+    createdById String
+    
+    server      Server? @relation(fields: [serverId], references: [id])
+    serverId    Int?
+
+    @@index([name])
 }
