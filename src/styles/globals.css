@@ -71,25 +71,25 @@
   
   --border: oklch(0.2520 0 0);
   --input: oklch(0.2520 0 0);
-  --ring: oklch(0.7214 0.1337 49.9802);
+  --ring: oklch(0.68 0.15 44.94);
   
   --chart-1: oklch(0.5940 0.0443 196.0233);
-  --chart-2: oklch(0.7214 0.1337 49.9802);
+  --chart-2: oklch(0.68 0.15 44.94);
   --chart-3: oklch(0.8721 0.0864 68.5474);
   --chart-4: oklch(0.6268 0 0);
   --chart-5: oklch(0.6830 0 0);
   
-  --sidebar: oklch(20.422% 0.00193 106.76);;
+  --sidebar: oklch(16.587% 0.00444 308.021);
   --sidebar-foreground: oklch(0.8109 0 0);
   
-  --sidebar-primary: oklch(0.7214 0.1337 49.9802);
+  --sidebar-primary: oklch(0.68 0.15 44.94);
   --sidebar-primary-foreground: oklch(0.1797 0.0043 308.1928);
   
   --sidebar-accent: oklch(0.3211 0 0);
   --sidebar-accent-foreground: oklch(0.8109 0 0);
   
   --sidebar-border: oklch(0.2520 0 0);
-  --sidebar-ring: oklch(0.7214 0.1337 49.9802);
+  --sidebar-ring: oklch(0.68 0.15 44.94);
   
   --radius: 0.625rem;
 }
