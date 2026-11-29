@@ -36,30 +36,30 @@ model Session {
 }
 
 model User {
-  id       String    @id @default(cuid())
-  name     String?
-  email    String?   @unique
-  image    String?
-  isMaster Boolean   @default(false)
-  accounts Account[]
-  sessions Session[]
+  id           String        @id @default(cuid())
+  name         String?
+  email        String?       @unique
+  image        String?
+  isMaster     Boolean       @default(false)
+  accounts     Account[]
+  sessions     Session[]
+  userSessions UserSession[]
 }
 
-// model UserSession {
-//     id            String   @id @default(cuid())
-//     userId        String
-//     user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-//     jti           String   @unique
-//     userAgent     String?
-//     ipAddress     String?
-//     expires       DateTime
-//     forceLogout   Boolean  @default(false)
-//     isActivated   Boolean  @default(true)
-//     activationKey String?
-//     createdAt     DateTime @default(now())
-//     lastActiveAt  DateTime @default(now())
-//     updatedAt     DateTime @updatedAt
-// }
+model UserSession {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jti          String   @unique
+  ipAddress    String?
+  expires      DateTime
+  forceLogout  Boolean  @default(false)
+  isActivated  Boolean  @default(true)
+  lastActiveAt DateTime @default(now())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
 
 model VerificationToken {
   identifier String

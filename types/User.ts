@@ -4,4 +4,5 @@ export type User = {
     image?: string | null
     email: string | null
     isMaster: boolean
+    forceLogout: boolean
 }

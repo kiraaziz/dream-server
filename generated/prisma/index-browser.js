@@ -152,6 +152,19 @@ exports.Prisma.UserScalarFieldEnum = {
   isMaster: 'isMaster'
 };
 
+exports.Prisma.UserSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  jti: 'jti',
+  ipAddress: 'ipAddress',
+  expires: 'expires',
+  forceLogout: 'forceLogout',
+  isActivated: 'isActivated',
+  lastActiveAt: 'lastActiveAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.VerificationTokenScalarFieldEnum = {
   identifier: 'identifier',
   token: 'token',
@@ -178,6 +191,7 @@ exports.Prisma.ModelName = {
   Account: 'Account',
   Session: 'Session',
   User: 'User',
+  UserSession: 'UserSession',
   VerificationToken: 'VerificationToken'
 };
 
