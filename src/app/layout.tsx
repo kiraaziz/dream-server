@@ -1,6 +1,7 @@
 import "@/styles/globals.css"
 import { IBM_Plex_Sans } from "next/font/google"
 import { cn } from "@/lib/utils"
+import { Toaster } from "@/components/ui/sonner"
 
 const mainFont = IBM_Plex_Sans({
   variable: "--font-sans",
@@ -16,7 +17,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={cn(mainFont.className)}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Toaster />
+      </body>
     </html>
   )
 }
