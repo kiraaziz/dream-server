@@ -1,8 +1,13 @@
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { type DefaultSession, type NextAuthConfig } from "next-auth"
 import Credentials from "next-auth/providers/credentials"
+import { db } from "utils/db"
+import { Redis } from "utils/redis"
+import { CredentialsSignin } from "next-auth"
 
-import { db } from "@/server/db"
+class InvalidMasterKeyError extends CredentialsSignin {
+  code = "invalid_master_key"
+}
 
 declare module "next-auth" {
   interface Session extends DefaultSession {
@@ -18,10 +23,34 @@ export const authConfig = {
       credentials: {
         email: { label: "Email", type: "email" },
         name: { label: "Name", type: "text" },
+        masterKey: { label: "Master Key", type: "password" },
       },
       authorize: async (credentials) => {
-        const email = credentials?.email as string | undefined
-        const name = credentials?.name as string | undefined
+        const rawMasterKey = credentials?.masterKey as string | undefined
+        const masterKey = rawMasterKey?.trim()
+
+        if (masterKey) {
+          const storedKey = await Redis.get("master_key")
+          if (!storedKey || storedKey !== masterKey) {
+            throw new InvalidMasterKeyError()
+          }
+
+
+          let masterUser = await db.user.findFirst({
+            where: { isMaster: true },
+          })
+
+          if (!masterUser) return null
+
+          await Redis.del("master_key")
+
+          return masterUser
+        }
+
+
+        // TO BE REMOVED
+        const email = (credentials?.email as string | undefined)?.trim().toLowerCase()
+        const name = (credentials?.name as string | undefined)?.trim()
 
         if (!email) return null
 
@@ -41,7 +70,13 @@ export const authConfig = {
     }),
   ],
   adapter: PrismaAdapter(db),
-  session: { strategy: "jwt" },
+  session: {
+    strategy: "jwt",
+    maxAge: 60 * 60 * 24,
+  },
+  jwt: {
+    maxAge: 60 * 60 * 24,
+  },
   callbacks: {
     jwt: ({ token, user }) => {
       if (user) token.id = user.id
@@ -54,5 +89,9 @@ export const authConfig = {
         id: token.id as string,
       },
     }),
+  },
+  pages: {
+    signIn: "/login",
+    error: "/login",
   },
 } satisfies NextAuthConfig
